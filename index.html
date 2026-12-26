@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlgoVision by Shafiq - Complete Error Free</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="logo">◉ ALGO<span>VISION</span><small>BY SHAFIQ • COMPLETE</small></div><nav><button onclick="show('landing')">Home</button><button onclick="show('dash')">Dashboard</button><button onclick="show('race')">Race Arena</button><button onclick="show('learn')">Learn</button><button onclick="show('about')">About</button></nav><button class="btn" onclick="show('dash')">Get Started →</button></header>
+
+<section id="landing" class="page active"><div class="hero"><div class="hero-badge">✦ DATA STRUCTURES & ALGORITHMS LAB</div><h1>Understand Algorithms.<br><span>Visualize Every Step.</span></h1><p>9 Topics • Each Separate Page • Real Animation • No Default Data • Big Race Arena • Full Learning</p><div class="row" style="max-width:440px;margin:22px auto"><button class="btn" onclick="show('dash')">Explore Visualizer →</button><button onclick="show('learn')">Start Learning</button></div></div><h2 class="sec">Explore Topics</h2><div class="grid" id="homeGrid"></div></section>
+
+<section id="dash" class="page"><h2>Main Dashboard</h2><p class="muted">Click any card - it will open its own page.</p><div class="grid" id="dashGrid"></div></section>
+
+<section id="viz" class="page"><div class="crumb"><span><button onclick="show('dash')">← Back</button> / <b id="crumb">Sorting</b></span><span class="badge" id="status">● Ready</span></div>
+<div class="layout"><aside class="panel"><div class="panel-head">⚙️ Controls <span class="dot"></span></div><div id="controls"></div><label>Playback Speed <span style="float:right;color:#22D3EE" id="speedLbl">1.0x</span></label><input type="range" min="1" max="10" value="5" oninput="SPEED=this.value;document.getElementById('speedLbl').textContent=(this.value/5).toFixed(1)+'x'"><div class="row"><button class="btn" onclick="play()">▶ Run</button><button onclick="pause()">⏸ Pause</button></div><div class="row"><button onclick="stepNext()">Next →</button><button onclick="stepPrev()">← Prev</button></div><button style="width:100%;margin-top:8px" onclick="resetAll()">↺ Reset - Clear All</button></aside>
+<main class="panel"><div class="viz-head"><h2 id="vTitle">📊 Visualization</h2><span class="badge" id="vAlgo">-</span><span class="badge green" id="runBadge">● Ready</span></div><div id="topStats" class="topStats"></div><div id="searchFlags" class="searchFlags"></div><div id="canvas" class="canvas"></div><div class="legend" id="legend"></div><div class="bottom4"><div class="panel mini"><b>📄 Complexity</b><div id="complexBox" class="stat"></div></div><div class="panel mini"><b>📊 Statistics</b><div id="statBox" class="stat"></div><div class="progress"><div id="progBar"></div></div><div class="stat">Progress <b id="progTxt" style="float:right">0%</b></div></div><div class="panel mini"><b>⚡ Current Step</b><div id="stepBox" class="stat">Enter data to start.</div><pre id="pseudo" class="pseudo"></pre></div><div class="panel mini"><b>🗂️ Data State</b><div id="arrayState" class="stat">No data yet.</div><div id="infoBox" class="stat">University of Layyah</div></div></div></main>
+<aside class="panel"><h3>📝 Pseudocode</h3><pre id="pseudo2" class="pseudo"></pre><h3>🧾 Operation Log</h3><div id="log" class="log">No operations yet.</div><button style="width:100%;margin-top:8px" onclick="LOGS=[];renderLog()">Clear Log</button></aside></div></section>
+
+<section id="race" class="page">
+<h2>🏁 Algorithm Race Arena - PREMIUM LIVE</h2>
+<p class="muted">Same array, real movement. Bigger tracks, slow motion, live stats, podium.</p>
+<div class="panel raceControl">
+<label style="display:inline-block">Race Type</label>
+<select id="raceType" style="width:230px;display:inline-block;margin:0 8px"><option value="sorting">Sorting Race (5 Algos)</option><option value="searching">Searching Race</option></select>
+<label style="display:inline-block">Array Size</label>
+<input id="raceSize" type="number" value="20" style="width:80px;display:inline-block;margin:0 8px">
+<label style="display:inline-block">Race Speed - Slow Motion</label>
+<input id="raceSpeed" type="range" min="1" max="10" value="3" style="width:140px;display:inline-block;margin:0 8px;vertical-align:middle">
+<span id="raceSpeedLbl" style="color:#22D3EE;font-weight:700">0.6x SLOW</span>
+<div class="row" style="margin-top:12px">
+<button class="btn" onclick="generateRace()">🎲 Generate Data</button>
+<button class="btn2" onclick="startRace()">▶ Start LIVE Race</button>
+<button onclick="pauseRace()">⏸ Pause Race</button>
+<button onclick="resetRace()">↺ Reset Race</button>
+<span id="raceStatus" class="badge" style="margin-left:8px">● Ready</span>
+<span id="raceTimer" class="badge" style="margin-left:8px">⏱ 0.00s</span>
+</div>
+</div>
+<div id="raceGrid" class="raceGridBig"></div>
+<div id="raceReport" class="panel" style="margin-top:14px">Generate data then Start LIVE Race. Ab race slow + bada dikhega.</div>
+<div id="racePodium" class="podium"></div>
+</section>
+
+<section id="learn" class="page"><h2>📚 Learning Center - Full Detailed</h2><div class="learnLayout" style="margin-top:14px"><aside class="panel"><input id="learnSearch" placeholder="Search..." oninput="filterLearn(this.value)"><div id="learnMenu" style="margin-top:10px"></div></aside><main class="panel"><div id="learnContent" style="line-height:1.8"></div><div class="row"><button onclick="prevLearn()">← Previous</button><button onclick="nextLearn()">Next →</button></div></main></div></section>
+
+<section id="about" class="page"><div class="panel" style="text-align:center;padding:40px"><h1 style="font-size:42px">AlgoVision <span style="color:#22D3EE">by Shafiq</span></h1><p class="muted" style="max-width:700px;margin:14px auto;line-height:1.7"><b style="color:#fff">Topics:</b> Arrays • Lists • Stack • Queue • Sorting • Searching • Trees • Graphs • Hashing<br><b style="color:#fff">University:</b> University of Layyah</p><button class="btn" onclick="show('dash')">Explore →</button></div></section>
+
+<button onclick="testAll()" style="position:fixed;bottom:10px;right:10px;z-index:999;background:#34D399;color:#000;padding:12px 16px;font-weight:800">✅ TEST ALL 100%</button>
+<script src="script.js"></script>
+</body>
+</html>
